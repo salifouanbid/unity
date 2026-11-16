@@ -16,6 +16,10 @@ public class AstraGame : MonoBehaviour
     void Update() {
         if (Input.GetKeyDown(KeyCode.F1)) language = language == Language.French ? Language.English : Language.French;
         for (int i = 0; i < 5; i++) if (Input.GetKeyDown(KeyCode.Alpha1 + i)) SelectBody(i);
+        if (Input.GetKeyDown(KeyCode.JoystickButton7)) language = language == Language.French ? Language.English : Language.French;
+        if (Input.GetKeyDown(KeyCode.JoystickButton0)) SaveState();
+        if (Input.GetKeyDown(KeyCode.JoystickButton1)) SelectBody((bodyIndex + 1) % 5);
+        if (Input.GetKeyDown(KeyCode.JoystickButton2)) SelectBody((bodyIndex + 4) % 5);
         if (player == null) return;
         float speed = bodyIndex == 2 ? 7f : bodyIndex == 4 ? 3f : 5f;
         Vector3 input = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
@@ -65,6 +69,6 @@ public class AstraGame : MonoBehaviour
         help = MakeText(canvasObj.transform, "Help", new Vector2(20,20), new Vector2(900,40), 16, new Color(.7f,.9f,1f));
     }
     Text MakeText(Transform parent, string name, Vector2 pos, Vector2 size, int fontSize, Color color) { GameObject o = new GameObject(name); o.transform.SetParent(parent); RectTransform r = o.AddComponent<RectTransform>(); r.anchorMin = new Vector2(0,1); r.anchorMax = new Vector2(0,1); r.pivot = new Vector2(0,1); r.anchoredPosition = pos; r.sizeDelta = size; Text t = o.AddComponent<Text>(); t.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); t.fontSize = fontSize; t.color = color; return t; }
-    void UpdateHud() { string body = ids[bodyIndex].ToUpper(); hud.text = "ASTRA // " + body + "\n" + (language == Language.French ? "ÉNERGIE" : "ENERGY") + "  " + stamina.ToString("0") + "%\n" + (language == Language.French ? "POINT SCIENTIFIQUE : BALISE JAUNE" : "SCIENCE POINT: YELLOW BEACON") + "\n" + (language == Language.French ? "Gravité / mobilité adaptée au profil NASA" : "Gravity / mobility adapted to NASA profile"); help.text = language == Language.French ? "WASD : déplacer   1-5 : changer d’astre   F1 : langue   F5 : sauvegarder" : "WASD: move   1-5: change body   F1: language   F5: save"; }
+    void UpdateHud() { string body = ids[bodyIndex].ToUpper(); hud.text = "ASTRA // " + body + "\n" + (language == Language.French ? "ÉNERGIE" : "ENERGY") + "  " + stamina.ToString("0") + "%\n" + (language == Language.French ? "POINT SCIENTIFIQUE : BALISE JAUNE" : "SCIENCE POINT: YELLOW BEACON") + "\n" + (language == Language.French ? "Gravité / mobilité adaptée au profil NASA" : "Gravity / mobility adapted to NASA profile"); help.text = language == Language.French ? "WASD / stick gauche : déplacer   1-5 / LB-RB : astre   F1 / START : langue   A / F5 : sauvegarder" : "WASD / left stick: move   1-5 / LB-RB: body   F1 / START: language   A / F5: save"; }
     void SaveState() { PlayerPrefs.SetFloat("astra.stamina", stamina); PlayerPrefs.SetFloat("astra.x", player.transform.position.x); PlayerPrefs.SetFloat("astra.z", player.transform.position.z); PlayerPrefs.Save(); }
 }
