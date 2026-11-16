@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "id": "moon",
+      "nameKey": "body.moon.name",
+      "scientific": {"gravityEarthScale": 0.166, "atmosphere": "extremely_thin_exosphere", "surfaceTemperatureC": {"sunlit": 127, "dark": -173}, "terrain": ["regolith", "rock", "crater", "mare", "highland", "shadowed_region"]},
+      "gameplay": {"mobilityModel": "low_gravity_wheeled_or_foot", "traction": "terrain_dependent", "atmosphericDrag": 0.0, "hazards": ["dust", "thermal_extremes", "radiation", "micrometeoroids"]},
+      "nasaSources": ["https://science.nasa.gov/moon/facts/", "https://science.nasa.gov/moon/lunar-atmosphere/", "https://science.nasa.gov/moon/moon-dust/", "https://pgda.gsfc.nasa.gov/products/81"]
+    },
+    {
+      "id": "mars",
+      "nameKey": "body.mars.name",
+      "scientific": {"gravityEarthScale": 0.38, "atmosphere": "thin_co2", "surfaceTemperatureC": {"typicalRange": [-153, 20]}, "terrain": ["rock", "regolith", "dust", "sand", "crater", "valley", "delta"]},
+      "gameplay": {"mobilityModel": "slow_rover_surface", "traction": "material_and_slope_dependent", "atmosphericDrag": "low", "hazards": ["dust_storm", "cold", "sand", "slope", "wheel_wear"]},
+      "nasaSources": ["https://science.nasa.gov/mars/facts/", "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/", "https://www.jpl.nasa.gov/news/nasas-perseverance-drives-on-mars-terrain-for-first-time/"]
+    },
+    {
+      "id": "101955-bennu",
+      "nameKey": "body.bennu.name",
+      "scientific": {"gravityEarthScale": null, "atmosphere": "none", "rotationPeriodHours": 4.3, "surfaceTemperatureC": {"hot": 116, "cold": -73}, "terrain": ["boulder", "loose_regolith", "rubble_pile", "crater"]},
+      "gameplay": {"mobilityModel": "microgravity_impulse_and_anchor", "traction": "very_low_bearing_strength", "atmosphericDrag": 0.0, "hazards": ["sinkage", "particle_ejection", "boulder", "vacuum", "thermal_extremes"]},
+      "nasaSources": ["https://science.nasa.gov/solar-system/asteroids/101955-bennu/facts/", "https://science.nasa.gov/mission/osiris-rex/", "https://www.nasa.gov/missions/surprise-again-asteroid-bennu-reveals-its-surface-is-like-a-plastic-ball-pit/"]
+    },
+    {
+      "id": "europa",
+      "nameKey": "body.europa.name",
+      "scientific": {"gravityMps2": 1.315, "gravityEarthScale": 0.134, "atmosphere": "extremely_thin_oxygen", "surfaceTemperatureC": {"modelRequired": true}, "terrain": ["water_ice", "fracture", "ridge", "pit", "chaos_terrain"]},
+      "gameplay": {"mobilityModel": "low_gravity_ice_surface", "traction": "ice_and_terrain_dependent", "atmosphericDrag": 0.0, "hazards": ["radiation", "fracture", "ice_slope", "vacuum", "possible_plume_zone"]},
+      "nasaSources": ["https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/", "https://science.nasa.gov/mission/europa-clipper/mission-science/", "https://science.nasa.gov/mission/europa-clipper/why-europa-europa-up-close/"]
+    },
+    {
+      "id": "titan",
+      "nameKey": "body.titan.name",
+      "scientific": {"gravityEarthScale": null, "atmosphere": "dense_nitrogen_methane", "surfacePressureEarthScale": 1.6, "surfaceTemperatureC": -179, "terrain": ["water_ice_bedrock", "organic_sand", "dune", "plain", "channel", "lake", "sea", "crater"]},
+      "gameplay": {"mobilityModel": "cold_dense_atmosphere_surface", "traction": "terrain_and_liquid_dependent", "atmosphericDrag": "high_tunable", "hazards": ["cryogenic_cold", "methane_rain", "dune", "liquid_hydrocarbon", "haze"]},
+      "nasaSources": ["https://science.nasa.gov/saturn/moons/titan/facts/", "https://science.nasa.gov/saturn/moons/titan/exploration/", "https://science.nasa.gov/mission/dragonfly/"]
+    }
+  ]
+}

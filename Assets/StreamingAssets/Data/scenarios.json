@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "languageKeys": ["fr", "en"],
+  "scenarios": [
+    {
+      "id": "alpha",
+      "bodyId": "moon",
+      "nameKey": "scenario.alpha.name",
+      "objectiveKey": "scenario.alpha.objective",
+      "terrainProfile": "open_plain_basalt",
+      "difficulty": 1,
+      "realWorldBasis": "lunar basaltic plains; gameplay terrain is simplified",
+      "constraints": {"time": 120, "energy": 100, "oxygen": 100, "dataCapacity": 60, "massCapacity": 15},
+      "success": {"requiredPoints": 2, "scienceScore": 20},
+      "points": [
+        {"id":"alpha-basalt-01","category":"basalt_outcrop","nameKey":"poi.alpha.basalt01","scienceValue":10,"dataProduced":8,"energyCost":8,"timeCost":10,"sampleMass":0.5,"requiresCamera":true},
+        {"id":"alpha-basalt-02","category":"regolith_site","nameKey":"poi.alpha.basalt02","scienceValue":12,"dataProduced":10,"energyCost":10,"timeCost":12,"sampleMass":0.8,"requiresSpectrometer":true}
+      ]
+    },
+    {
+      "id": "beta",
+      "bodyId": "moon",
+      "nameKey": "scenario.beta.name",
+      "objectiveKey": "scenario.beta.objective",
+      "terrainProfile": "highlands_craters",
+      "difficulty": 2,
+      "realWorldBasis": "lunar highlands and cratered terrain; gameplay terrain is simplified",
+      "constraints": {"time": 105, "energy": 90, "oxygen": 100, "dataCapacity": 50, "massCapacity": 14},
+      "success": {"requiredPoints": 2, "scienceScore": 24},
+      "points": [
+        {"id":"beta-crater-rim","category":"crater_rim","nameKey":"poi.beta.craterRim","scienceValue":12,"dataProduced":9,"energyCost":12,"timeCost":14,"sampleMass":0.4,"requiresCamera":true},
+        {"id":"beta-regolith-01","category":"regolith_site","nameKey":"poi.beta.regolith01","scienceValue":14,"dataProduced":12,"energyCost":14,"timeCost":16,"sampleMass":1.0,"requiresSpectrometer":true}
+      ]
+    },
+    {
+      "id": "gamma",
+      "bodyId": "moon",
+      "nameKey": "scenario.gamma.name",
+      "objectiveKey": "scenario.gamma.objective",
+      "terrainProfile": "south_pole_shadowed_craters",
+      "difficulty": 3,
+      "realWorldBasis": "87-90°S South Pole LOLA DEM mosaic; ice is a hypothesis/observation target, not guaranteed",
+      "constraints": {"time": 90, "energy": 85, "oxygen": 100, "dataCapacity": 45, "massCapacity": 13},
+      "success": {"requiredPoints": 2, "scienceScore": 24},
+      "points": [
+        {"id":"gamma-rim-observation","category":"polar_landform","nameKey":"poi.gamma.rim","scienceValue":12,"dataProduced":8,"energyCost":12,"timeCost":14,"sampleMass":0.0,"requiresCamera":true},
+        {"id":"gamma-shadowed-site","category":"possible_ice_site","nameKey":"poi.gamma.shadowedSite","scienceValue":14,"dataProduced":12,"energyCost":18,"timeCost":18,"sampleMass":0.6,"requiresSpectrometer":true}
+      ]
+    },
+    {
+      "id": "delta-mars",
+      "bodyId": "mars",
+      "nameKey": "scenario.deltaMars.name",
+      "objectiveKey": "scenario.deltaMars.objective",
+      "terrainProfile": "rock_regolith_dust",
+      "difficulty": 2,
+      "realWorldBasis": "Mars rover terrain; exact route is a gameplay abstraction",
+      "constraints": {"time": 110, "energy": 90, "oxygen": 100, "dataCapacity": 55, "massCapacity": 16},
+      "success": {"requiredPoints": 2, "scienceScore": 24},
+      "points": [
+        {"id":"mars-delta-outcrop","category":"ancient_delta","nameKey":"poi.mars.delta","scienceValue":13,"dataProduced":10,"energyCost":12,"timeCost":14,"sampleMass":0.7,"requiresCamera":true},
+        {"id":"mars-dust-site","category":"dust_regolith","nameKey":"poi.mars.dust","scienceValue":12,"dataProduced":9,"energyCost":14,"timeCost":16,"sampleMass":0.8,"requiresSpectrometer":true}
+      ]
+    },
+    {
+      "id": "epsilon-bennu",
+      "bodyId": "101955-bennu",
+      "nameKey": "scenario.epsilonBennu.name",
+      "objectiveKey": "scenario.epsilonBennu.objective",
+      "terrainProfile": "rubble_pile_boulders",
+      "difficulty": 4,
+      "realWorldBasis": "OSIRIS-REx observations of asteroid 101955 Bennu; surface traversal is educationally simplified",
+      "constraints": {"time": 70, "energy": 80, "oxygen": 100, "dataCapacity": 40, "massCapacity": 10},
+      "success": {"requiredPoints": 2, "scienceScore": 22},
+      "points": [
+        {"id":"bennu-boulder-field","category":"boulder","nameKey":"poi.bennu.boulder","scienceValue":11,"dataProduced":8,"energyCost":12,"timeCost":14,"sampleMass":0.3,"requiresCamera":true},
+        {"id":"bennu-loose-regolith","category":"loose_regolith","nameKey":"poi.bennu.regolith","scienceValue":13,"dataProduced":11,"energyCost":20,"timeCost":20,"sampleMass":0.5,"requiresSpectrometer":true}
+      ]
+    },
+    {
+      "id": "zeta-europa",
+      "bodyId": "europa",
+      "nameKey": "scenario.zetaEuropa.name",
+      "objectiveKey": "scenario.zetaEuropa.objective",
+      "terrainProfile": "ice_fractures_chaos",
+      "difficulty": 4,
+      "realWorldBasis": "Europa ice surface and fractures; radiation and mobility values are simplified",
+      "constraints": {"time": 80, "energy": 85, "oxygen": 100, "dataCapacity": 45, "massCapacity": 14},
+      "success": {"requiredPoints": 2, "scienceScore": 25},
+      "points": [
+        {"id":"europa-fracture","category":"ice_fracture","nameKey":"poi.europa.fracture","scienceValue":13,"dataProduced":10,"energyCost":16,"timeCost":16,"sampleMass":0.6,"requiresCamera":true},
+        {"id":"europa-ice-chemistry","category":"ice_chemistry","nameKey":"poi.europa.ice","scienceValue":14,"dataProduced":12,"energyCost":18,"timeCost":20,"sampleMass":0.8,"requiresSpectrometer":true}
+      ]
+    },
+    {
+      "id": "eta-titan",
+      "bodyId": "titan",
+      "nameKey": "scenario.etaTitan.name",
+      "objectiveKey": "scenario.etaTitan.objective",
+      "terrainProfile": "dunes_channels_haze",
+      "difficulty": 4,
+      "realWorldBasis": "Cassini-Huygens observations and Dragonfly mission context; surface route is simplified",
+      "constraints": {"time": 100, "energy": 95, "oxygen": 100, "dataCapacity": 50, "massCapacity": 18},
+      "success": {"requiredPoints": 2, "scienceScore": 25},
+      "points": [
+        {"id":"titan-dune","category":"organic_dune","nameKey":"poi.titan.dune","scienceValue":12,"dataProduced":10,"energyCost":16,"timeCost":16,"sampleMass":0.7,"requiresCamera":true},
+        {"id":"titan-channel","category":"hydrocarbon_channel","nameKey":"poi.titan.channel","scienceValue":14,"dataProduced":12,"energyCost":18,"timeCost":20,"sampleMass":0.8,"requiresSpectrometer":true}
+      ]
+    }
+  ]
+}
